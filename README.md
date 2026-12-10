@@ -18,6 +18,14 @@ O perfil de compatibilidade vem de `script.bin`, a configuração de hardware Al
 
 Para a **GA36-MB V1.2-20260416** desta unidade, o **goodluckOS 0.1.0 para A33** é um candidato a teste. A mesma inscrição aparece em variantes A23, então escolha a imagem a partir do perfil que o identificador reconheceu no cartão original. O projeto oferece dois perfis de tela, e o nome do controlador e a resolução ainda deixam aberta a escolha entre eles. Para um teste físico, use um microSD separado e monte a imagem com os dados de inicialização do cartão original. Imagens de ArkOS para Rockchip atendem a outra família de hardware. [Identificador do goodluckOS](https://codezombie.github.io/goodluckOS/download.html) · [Telas suportadas](https://github.com/CodeZombie/goodluckOS#display-panels) · [Guia de instalação](https://github.com/CodeZombie/goodluckOS/blob/main/USER_GUIDE.md#install-on-a-microsd-card)
 
+### Tutoriais de instalação do ArkOS
+
+EmuELEC e ArkOS são projetos distintos. Nesta unidade, o sistema de fábrica é uma compilação modificada de EmuELEC para Allwinner A33 que exibe a identificação visual do ArkOS. Para escolher firmware, use o chip e o perfil lido do cartão original. [Projeto EmuELEC](https://github.com/EmuELEC/EmuELEC) · [Diferenças de hardware entre as variantes](https://github.com/Bepok/Debianator#install)
+
+O tutorial do canal Smart Tec mostra backup, gravação de uma imagem do ArkOS em outro cartão no Windows e testes de perfis de tela. Ele referencia ArkOS-R3XS e ArkOS-K36, ambos voltados para variantes Rockchip. As imagens do vídeo são incompatíveis com o A33 desta unidade. Trocar arquivos de tela ou imagens de inicialização não altera o processador suportado. [Trecho do tutorial sobre as duas imagens](https://www.youtube.com/watch?v=OfqJmwmubgg&t=270s) · [ArkOS-R3XS](https://github.com/AeolusUX/ArkOS-R3XS) · [ArkOS-K36](https://github.com/AeolusUX/ArkOS-K36/releases)
+
+O instalador do goodluckOS usa os primeiros 128 MiB do cartão de fábrica para identificar a variante e montar a imagem. Para esta unidade, esse trecho foi extraído do backup verificado e guardado localmente em `backup/R36S-TF1-boot-128MiB.img`. Esse arquivo é a entrada do **Firmware Builder**. A imagem que o Builder gerar é a que vai no microSD de teste. No Mac, um gravador de imagem com suporte a arquivos locais, como o Raspberry Pi Imager em **Use custom**, pode gravar essa saída. [Firmware Builder](https://codezombie.github.io/goodluckOS/download.html) · [Raspberry Pi Imager](https://www.raspberrypi.com/documentation/computers/imager.html#write-an-image-file-from-your-computer)
+
 ## Backup do cartão original no macOS
 
 1. Desligue o portátil pelo menu e coloque o cartão **TF1-OS** no leitor do Mac.
@@ -115,5 +123,6 @@ O **goodluckOS** é outra opção para a placa Allwinner A33. O projeto oferece 
 | 10/12/2026 | Conferência visual sob a bateria | Inscrição `GA36-MB V1.2-20260416` confirmada na placa. |
 | 10/12/2026 | Inspeção dos menus, controle e emuladores | Mapeamento de controle, catálogos de sistemas, cores ARM de 32 bits e pastas de jogos confirmados nos arquivos do cartão. |
 | 10/12/2026 | Conferência da tela real do menu START | O menu principal mostra **Emulator Settings** e **Advanced Settings**. O teste do FN passa pelo RetroArch dentro do jogo. |
+| 10/12/2026 | Conferência do tutorial de ArkOS e recorte do backup | Os links do vídeo apontam para variantes Rockchip. Os 128 MiB extraídos para o goodluckOS são idênticos ao início da imagem de backup e têm o mesmo perfil A33. |
 
 Ao registrar um novo teste, anote a revisão da placa quando conhecida, a versão do firmware, o cartão usado e o resultado observado.
