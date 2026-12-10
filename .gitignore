@@ -1,0 +1,14 @@
+/backup/
+/private/
+/fotos/
+/screenshots/
+/roms/
+/saves/
+*.dmg
+*.dmg.*
+*.img
+*.img.*
+*.bin
+.env
+.env.*
+.DS_Store
