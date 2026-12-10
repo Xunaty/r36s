@@ -72,6 +72,34 @@ No perfil `micro_gamepad` desta instalação, o botão de atalho do RetroArch es
 
 Os atalhos aparecem em `etc/retroarch-joypad-autoconfig/micro_gamepad.cfg` no sistema e em `.config/emulationstation/es_input.cfg` e `.config/retroarch/retroarch.cfg` na partição de configurações. Para conferir o mapeamento, teste os atalhos num jogo de Game Boy ou SNES rodando no RetroArch. [Combinações do RetroArch](https://github.com/libretro/RetroArch/blob/master/retroarch.cfg)
 
+### Como testar o FN no menu
+
+1. No EmulationStation, abra **START → Controller Settings → Controller Mapping**. Em português, os rótulos dessa compilação são **Ajustes de Controle → Mapeamento do Controle**.
+2. Faça o mapeamento do controle interno. Quando aparecer **Hotkey** ou **Tecla de Atalho**, pressione **FN**.
+3. Se o menu registrar o FN como um botão distinto, conclua o mapeamento e teste **FN + X** em um jogo do RetroArch. Se ficar esperando ou registrar outro botão, use **SELECT** no campo de atalho. O EmuELEC gera o perfil do RetroArch a partir desse mapeamento.
+
+Também dá para testar só a captura do botão, sem refazer o controle inteiro. Abra o RetroArch num jogo com **SELECT + X** e teste em **Settings → Input → Hotkeys → Hotkey Enable**. A reação do botão físico ainda precisa ser observada neste aparelho. O projeto goodluckOS documenta atalhos próprios para o FN. O mod **R36S-GA36-V1.2-MODS-FIX**, baseado no EmuELEC, inclui um serviço específico para o botão. [Atalhos no RetroArch](https://docs.libretro.com/guides/input-and-controls/#hotkeys) · [Atalhos do goodluckOS](https://github.com/CodeZombie/goodluckOS#hotkeys) · [Mod para GA36-MB V1.2](https://github.com/douglaspands/R36S-GA36-V1.2-MODS-FIX#features-and-bug-fixes)
+
+## Jogos, emuladores e personalização
+
+O EmuELEC original monta a partição FAT32 de jogos em `/storage/roms`. No cartão, as pastas abaixo ficam na raiz dessa partição. Copie seus arquivos de jogos ou homebrew para a pasta correspondente em um cartão de testes e use **START → Game Settings → Update Gamelists** para atualizar a biblioteca. No Mac, a tabela de partições do cartão de fábrica exige acesso por offset ou uma cópia de trabalho preparada para o Finder. O backup integral serve como referência para preservar o layout de inicialização.
+
+| Sistema | Pasta | Exemplo de formato aceito | Emulador ou core disponível |
+| --- | --- | --- | --- |
+| NES | `nes/` | `.nes` | Nestopia, FCEUmm |
+| Game Boy e Game Boy Color | `gb/`, `gbc/` | `.gb`, `.gbc` | Gambatte, SameBoy, mGBA |
+| Game Boy Advance | `gba/` | `.gba` | mGBA, gpSP |
+| Super Nintendo | `snes/` | `.sfc`, `.smc` | Snes9x e variantes |
+| Mega Drive | `megadrive/` | `.md`, `.gen` | Genesis Plus GX, PicoDrive |
+| PlayStation | `psx/` | `.chd`, `.cue` com seu `.bin` | PCSX ReARMed |
+| PSP | `psp/` | `.iso`, `.cso` | PPSSPP |
+
+O `es_systems.cfg` da partição de configurações define pastas, extensões e opções de emulação. Para trocar entre cores já instalados, use **Game Settings → Advanced System Options** ou **Advanced Game Options** no jogo. Para acrescentar um core, o arquivo precisa ser uma biblioteca Linux ARM de 32 bits compatível com o RetroArch desta compilação. O diretório configurado é `/storage/cores`. Para aparecer como opção no EmulationStation, o core também precisa estar cadastrado no sistema correspondente. A pasta de BIOS configurada é `/storage/roms/bios`. [Configuração de sistemas do EmulationStation](https://github.com/EmuELEC/emuelec-emulationstation/blob/EmuELEC/SYSTEMS.md) · [Diretórios do RetroArch](https://docs.libretro.com/guides/change-directories/)
+
+O menu **UI Settings** permite escolher temas já instalados. O cartão analisado veio com o tema `theme-EPIC-CODY`. O EmulationStation também oferece coleções de jogos e configurações de scraper. No RetroArch, use o **Quick Menu** para testar filtros e remapeamento por jogo ou por core. Capas, listas de jogos, saves e configurações podem ser copiados pelo cartão. Logotipo de inicialização e arquivos do sistema também ficam na imagem, mas mudanças nesses arquivos devem ser testadas em uma cópia do cartão. [Remapeamentos por jogo e por core](https://docs.libretro.com/guides/overrides/#input-remaps) · [Filtros do RetroArch](https://docs.libretro.com/guides/shaders/)
+
+O **goodluckOS** é outra opção para a placa Allwinner A33. O projeto oferece acesso a `HOME` para jogos, saves, cores e ports, além de suporte a TF2 nas variantes compatíveis. O funcionamento de TF2, OTG e do perfil de tela com esse firmware ainda precisa ser testado nesta unidade. [Jogos e TF2 no goodluckOS](https://github.com/CodeZombie/goodluckOS#how-do-i-add-games) · [Guia de cores e saves](https://github.com/CodeZombie/goodluckOS/blob/main/USER_GUIDE.md)
+
 ## Registro de testes
 
 | Data | Teste | Resultado |
@@ -82,5 +110,6 @@ Os atalhos aparecem em `etc/retroarch-joypad-autoconfig/micro_gamepad.cfg` no si
 | 10/12/2026 | Inspeção das regiões de boot, sistema e jogos | Configurações e diretórios acessíveis pela imagem do cartão. |
 | 10/12/2026 | Comparação do `script.bin` | Perfil `GA36-MB A33 Rhododendron` reconhecido pelo goodluckOS. |
 | 10/12/2026 | Conferência visual sob a bateria | Inscrição `GA36-MB V1.2-20260416` confirmada na placa. |
+| 10/12/2026 | Inspeção dos menus, controle e emuladores | Mapeamento de controle, catálogos de sistemas, cores ARM de 32 bits e pastas de jogos confirmados nos arquivos do cartão. |
 
 Ao registrar um novo teste, anote a revisão da placa quando conhecida, a versão do firmware, o cartão usado e o resultado observado.
