@@ -10,12 +10,12 @@ Guia para identificar a variante Allwinner vendida como R36S, fazer backup do ca
 | Kernel encontrado no cartão | Linux 3.4.39, família sunxi |
 | Perfil reconhecido pelo goodluckOS | `GA36-MB A33 Rhododendron`, marcado como suportado no identificador |
 | Configuração de tela no cartão | `jd9366_8inch`, 640 × 480, interface DSI com duas lanes |
-| Revisão impressa na placa | Pendente de inspeção visual |
+| Revisão impressa na placa | `GA36-MB V1.2-20260416`, confirmada sob a bateria |
 | Inicialização com firmware alternativo | Pendente de teste físico |
 
 O perfil de compatibilidade vem de `script.bin`, a configuração de hardware Allwinner no cartão original. Dois aparelhos com a mesma revisão impressa podem usar componentes diferentes. Para confirmar a revisão física, desligue o portátil e procure a inscrição na placa pela carcaça translúcida ou sob a tampa da bateria, se houver acesso. Se a inscrição estiver escondida pela carcaça, a confirmação exige remover a tampa traseira. Exemplos documentados incluem `GA36-MB V1.0-20250730`, `GA36-MB V1.1-20251025` e `GA36-MB V1.2-20260416`. [Revisões documentadas](https://github.com/Bepok/Debianator#install) · [Exemplo de variantes sob a mesma revisão](https://github.com/CodeZombie/goodluckOS/issues/38)
 
-Para esta unidade, o **goodluckOS 0.1.0 para A33** é um candidato a teste. O identificador reconheceu o perfil de inicialização. O projeto oferece dois perfis de tela, e o nome do controlador e a resolução ainda deixam aberta a escolha entre eles. Para um teste físico, use um microSD separado e monte a imagem com os dados de inicialização do cartão original. Imagens de ArkOS para Rockchip atendem a outra família de hardware. [Identificador do goodluckOS](https://codezombie.github.io/goodluckOS/download.html) · [Telas suportadas](https://github.com/CodeZombie/goodluckOS#display-panels) · [Guia de instalação](https://github.com/CodeZombie/goodluckOS/blob/main/USER_GUIDE.md#install-on-a-microsd-card)
+Para a **GA36-MB V1.2-20260416** desta unidade, o **goodluckOS 0.1.0 para A33** é um candidato a teste. A mesma inscrição aparece em variantes A23, então escolha a imagem a partir do perfil que o identificador reconheceu no cartão original. O projeto oferece dois perfis de tela, e o nome do controlador e a resolução ainda deixam aberta a escolha entre eles. Para um teste físico, use um microSD separado e monte a imagem com os dados de inicialização do cartão original. Imagens de ArkOS para Rockchip atendem a outra família de hardware. [Identificador do goodluckOS](https://codezombie.github.io/goodluckOS/download.html) · [Telas suportadas](https://github.com/CodeZombie/goodluckOS#display-panels) · [Guia de instalação](https://github.com/CodeZombie/goodluckOS/blob/main/USER_GUIDE.md#install-on-a-microsd-card)
 
 ## Backup do cartão original no macOS
 
@@ -81,5 +81,6 @@ Os atalhos aparecem em `etc/retroarch-joypad-autoconfig/micro_gamepad.cfg` no si
 | 10/12/2026 | Cópia integral e verificação | Todos os setores físicos copiados. Checksum interno validado e SHA‑256 salvo localmente. |
 | 10/12/2026 | Inspeção das regiões de boot, sistema e jogos | Configurações e diretórios acessíveis pela imagem do cartão. |
 | 10/12/2026 | Comparação do `script.bin` | Perfil `GA36-MB A33 Rhododendron` reconhecido pelo goodluckOS. |
+| 10/12/2026 | Conferência visual sob a bateria | Inscrição `GA36-MB V1.2-20260416` confirmada na placa. |
 
 Ao registrar um novo teste, anote a revisão da placa quando conhecida, a versão do firmware, o cartão usado e o resultado observado.
